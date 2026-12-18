@@ -1,0 +1,6 @@
+{
+  "name": "MAYA AI",
+  "description": "Sci-fi holographic AI companion, personal assistant, cyber-defense shield, health support, and ethical hacking mentor by DAVIL-AKASH.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
