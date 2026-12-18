@@ -10,6 +10,39 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
     - uses: gradle/actions/setup-gradle@v3
+    - name: Create dummy google-services.json
+      run: |
+        cat > app/google-services.json << 'EOF'
+        {
+          "project_info": {
+            "project_number": "123456789000",
+            "project_id": "maya-ai-dummy",
+            "storage_bucket": "maya-ai-dummy.appspot.com"
+          },
+          "client": [
+            {
+              "client_info": {
+                "mobilesdk_app_id": "1:123456789000:android:0000000000000000",
+                "android_client_info": {
+                  "package_name": "com.example.mayaai"
+                }
+              },
+              "oauth_client": [],
+              "api_key": [
+                {
+                  "current_key": "AIzaSyDUMMY_KEY_FOR_BUILD_ONLY"
+                }
+              ],
+              "services": {
+                "appinvite_service": {
+                  "other_platform_oauth_client": []
+                }
+              }
+            }
+          ],
+          "configuration_version": "1"
+        }
+        EOF
     - name: Build Debug APK
       run: gradle assembleDebug
     - name: Upload APK
